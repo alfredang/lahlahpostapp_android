@@ -1,0 +1,32 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+/app/build/
+# Secrets & signing — never commit
+/keystore/
+keystore.properties
+
+# Playwright MCP scratch
+.playwright-mcp/
+
+# Distribution archives (rebuildable — never pushed to GitHub)
+*.zip
+
+# Source material the project was derived from — not ours to republish.
+**/reference/
+
+# Secrets & build output (never pushed)
+*.jks
+*.keystore
+.env
+.env.*
+.kotlin/
+
+# Python bytecode
+__pycache__/
