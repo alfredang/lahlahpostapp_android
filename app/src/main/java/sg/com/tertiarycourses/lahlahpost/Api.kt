@@ -199,7 +199,7 @@ class Api(private val store: SessionStore, private val server: HttpUrl, demo: In
         fun forPhone(text: String?): String? = text?.takeIf { it.isNotEmpty() }
             ?.replace(Regex("\\s*Upgrade[^.]*\\."), "")?.replace("on the Users page", "in the Account tab")
 
-        fun server(override: String?) = (override ?: "https://socialmediapost.tertiaryinfotech.com").toHttpUrl()
+        fun server(override: String?) = (override ?: "https://lahlahpost.tertiaryinfotech.com").toHttpUrl()
     }
 }
 

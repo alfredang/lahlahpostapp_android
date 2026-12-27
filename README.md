@@ -5,7 +5,7 @@ Two kinds of post, sent with your own accounts:
 - **Video marketing:** choose a video, write the words once or let AI write them for each channel, and post it to YouTube, TikTok and Instagram Reels.
 - **Social marketing:** say what the post is about and AI writes one for Facebook, LinkedIn and Instagram, with an AI image, your own photo or no image.
 
-The app is a client of the [LahLah Post](https://socialmediapost.tertiaryinfotech.com) website: accounts, channels, scheduled posts and history are the same in both.
+The app is a client of the [LahLah Post](https://lahlahpost.tertiaryinfotech.com) website: accounts, channels, scheduled posts and history are the same in both.
 
 ## Build and test
 

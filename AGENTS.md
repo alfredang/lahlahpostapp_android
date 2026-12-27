@@ -2,7 +2,7 @@
 
 Kotlin, Jetpack Compose, minSdk 26. Package `sg.com.tertiarycourses.lahlahpost` (debug builds add `.debug`).
 iOS twin: `~/projects/tertiary/mobile/iOS/lahlahpostapp` (`com.tertiaryinfotech.lahlahpost`).
-Backend: `~/projects/tertiary/lahlahpost`, live at `https://socialmediapost.tertiaryinfotech.com`.
+Backend: `~/projects/tertiary/lahlahpost`, live at `https://lahlahpost.tertiaryinfotech.com`.
 
 - Google Play: corporate account only (`sales@tertiarycourses.com.sg`, developer 6132721113732535566).
 - `Mode` (Models.kt) has the two kinds of post and their channels. Social marketing uses `/api/internal/social-copy` and `/api/internal/image`, so the website must be deployed first.
