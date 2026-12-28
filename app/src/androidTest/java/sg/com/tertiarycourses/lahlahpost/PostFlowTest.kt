@@ -3,8 +3,11 @@ package sg.com.tertiarycourses.lahlahpost
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -34,13 +37,17 @@ class PostFlowTest {
     private fun tag(t: String) = compose.onNodeWithTag(t)
     private fun text(t: String) = compose.onNodeWithText(t)
 
+    private fun open(video: File? = null, block: () -> Unit) {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val intent = Intent(context, MainActivity::class.java).putExtra("demo", true).putExtra("reset", true).putExtra("video", video?.let { Uri.fromFile(it).toString() })
+        ActivityScenario.launch<MainActivity>(intent).use { await(hasTestTag("email")); block() }
+    }
+
     private fun signIn(block: () -> Unit) {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val clip = File(context.cacheDir, "starter-tips.mp4")
         InstrumentationRegistry.getInstrumentation().context.assets.open("starter-tips.mp4").use { i -> clip.outputStream().use(i::copyTo) }
-        val intent = Intent(context, MainActivity::class.java).putExtra("demo", true).putExtra("reset", true).putExtra("video", Uri.fromFile(clip).toString())
-        ActivityScenario.launch<MainActivity>(intent).use {
-            await(hasTestTag("email"))
+        open(clip) {
             text("Use a password instead").performScrollTo().performClick()
             tag("email").performTextInput("sunny@example.com")
             tag("password").performTextInput("secret-pass")
@@ -48,6 +55,22 @@ class PostFlowTest {
             await(hasTestTag("send"))
             block()
         }
+    }
+
+    @Test fun signInHeroAndKeyboard() = open {
+        text("A video").assertIsSelected()
+        text("A social post").performClick().assertIsSelected()
+        text("Let AI write a post for Facebook, LinkedIn and Instagram.").assertExists()
+        tag("submit").assertIsNotEnabled()
+        tag("email").performScrollTo().performClick()
+        tag("email").performTextInput("sunny@example.com")
+        // The button stays above the keyboard, and typing isn't lost when the page moves.
+        tag("submit").assertIsDisplayed().assertIsEnabled().performClick()
+        await(hasTestTag("code"))
+        tag("code").assertIsFocused()
+        text("We sent a 6-digit code to sunny@example.com.").assertExists()
+        tag("code").performTextInput("123456")
+        await(hasTestTag("send"))
     }
 
     @Test fun writeAndPostToThreeChannels() = signIn {
